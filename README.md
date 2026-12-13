@@ -31,7 +31,7 @@ flowchart TB
     end
     subgraph OWN["Process owner"]
         REVIEW["Decide exceptions:<br/>new format, unknown person,<br/>unmapped office"]
-        REFRESH["Refresh Power BI (manual)"]
+        REFRESH["Refresh Power BI"]
     end
 
     SEND --> FETCH --> PROC --> MASTER --> PUB --> REFRESH
