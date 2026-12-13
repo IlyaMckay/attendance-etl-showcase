@@ -29,9 +29,11 @@ flowchart TB
         BOARD["Status board"]
         PUB["Publish the closed month"]
     end
+    subgraph BI["Power BI service"]
+        REFRESH["Reports refresh automatically"]
+    end
     subgraph OWN["Process owner"]
         REVIEW["Decide exceptions:<br/>new format, unknown person,<br/>unmapped office"]
-        REFRESH["Refresh Power BI"]
     end
 
     SEND --> FETCH --> PROC --> MASTER --> PUB --> REFRESH
