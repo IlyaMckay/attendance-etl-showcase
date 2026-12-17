@@ -1,10 +1,10 @@
 # Attendance ETL Platform
 
-A batch pipeline that turns office access-control exports from 18 offices in 11 countries into one consolidated dataset for executive Power BI reports. In production since November 2026. It replaced a manual monthly process: reporting time went from about 6 hours to 15 minutes.
+A batch pipeline that collects monthly attendance data from 16 offices in 10 countries, around 18,000 records a month, and turns it into one dataset for executive Power BI reports. In production since November 2026. It replaced about 50 hours a month of manual collection and analysis.
 
-**What this shows:** how I analysed a manual business process, designed the architecture that replaced it, and ran AI-assisted development with guardrails that hold in production.
+**What this shows:** how I analyzed a manual business process, designed the architecture that replaced it, and ran AI-assisted development with guardrails that hold in production.
 
-> This is an overview repository. The code is private: it runs on company data and refers to real people. Every example here is generalised.
+> This is an overview repository. The code is private: it runs on company data and refers to real people. Every example here is generalized.
 
 **Contents:** [Problem](#the-problem) · [Process](#the-process) · [File routing](#how-a-file-is-routed) · [Identity and location](#who-and-where) · [Architecture](#architecture) · [Problems solved](#problems-i-had-to-solve) · [My role](#my-role)
 
@@ -24,7 +24,7 @@ flowchart TB
         REMIND["Check who is due a message<br/>on their local clock"]
     end
     subgraph PIPE["Pipeline"]
-        PROC["Normalise and resolve"]
+        PROC["Normalize and resolve"]
         MASTER[("Master dataset")]
         BOARD["Status board"]
         PUB["Publish the closed month"]
@@ -73,11 +73,11 @@ flowchart TD
     LOC -- yes --> S6["6. Merge into master"]
 ```
 
-A new format is normally a JSON contract, not code. A preprocessor is written only for layouts that anchors cannot read: metadata rows, a days-across-columns matrix, mixed statuses, unusual encodings, PDF.
+Each of the 21 formats is a JSON contract, so a new format is normally configuration, not code; for an unknown file the pipeline drafts a contract from its structure for review. A preprocessor is written only for layouts that anchors cannot read: metadata rows, a days-across-columns matrix, mixed statuses, unusual encodings, PDF.
 
 ## Who and where
 
-**Identity.** Access systems record a badge name, a login or an ID, in Latin or Cyrillic. The resolver tries sources from most to least reliable and stops at the first match. Every row keeps the name of the layer that resolved it and a confidence score.
+**Identity.** Access systems record a badge name, a login or an ID, in Latin or Cyrillic. A seven-level resolver tries sources from most to least reliable and stops at the first match. Every row keeps the name of the layer that resolved it and a confidence score.
 
 ```mermaid
 flowchart TD
@@ -105,7 +105,7 @@ flowchart LR
 
 ## Architecture
 
-Hexagonal (ports and adapters). Dependencies point inward only, and a test enforces it.
+Hexagonal (ports and adapters). Dependencies point inward only, and a test enforces it. 1,315 automated tests run in CI.
 
 ```mermaid
 flowchart LR
@@ -143,9 +143,9 @@ flowchart LR
 
 ## My role
 
-I am the business process owner for office attendance reporting. I first ran the process by hand, studying how it really works and where it breaks. Once automation was approved, around July 2026, I designed and built this platform; it went into production in November 2026. I also built the executive Power BI reports on top of its data. It is being handed over to the CTO organization for ongoing support.
+I am the business process owner for office attendance reporting. I first ran the process by hand, studying how it really works and where it breaks. Once automation was approved, around July 2026, I designed and built this platform; it went into production in November 2026. I also built the executive Power BI reports on top of its data. It was handed over to the CTO organization in November 2026; I still advise on it.
 
-It is built AI-assisted: I set the requirements and the architecture, AI writes most of the code. Managing that meant turning judgement into rules the AI cannot quietly skip:
+It is built with AI under rules I set: the requirements, the architecture and the checks are mine. Managing that meant turning judgement into rules the AI cannot quietly skip:
 
 | Concern | Control |
 |---|---|
